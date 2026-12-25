@@ -1,12 +1,13 @@
 """Ekspor hasil pipeline SpineX-YSR pada LUMOS menjadi data statis untuk website.
 
 Jalankan dari root repositori penelitian (Skripsi 2) di PC Lab dengan PYTHONPATH=.
-Semua DICOM di folder masukan diproses. Contoh diambil acak ber-seed, paling banyak
-dua per keadaan, tanpa melihat apakah hasilnya terlihat bagus.
+Semua DICOM di folder masukan diproses dan masuk katalog. Contoh untuk beranda diambil
+acak ber-seed, paling banyak dua per keadaan, tanpa melihat apakah hasilnya terlihat bagus.
 """
 
 import argparse
 import gc
+import html
 import json
 import random
 import tempfile
@@ -32,6 +33,10 @@ def baca_argumen():
     p.add_argument("--lumos", type=Path, required=True, help="Folder DICOM LUMOS, dibaca sampai subfolder")
     p.add_argument("--bagian", required=True, help='Nama bagian yang tampil di website, misalnya "pasien 741 sampai 803"')
     p.add_argument("--keluar", type=Path, required=True, help="Folder keluaran baru")
+    p.add_argument(
+        "--tahan", nargs="*", default=[], metavar="BERKAS",
+        help="Nama berkas yang gambarnya memuat identitas. Tidak ikut diekspor, tetapi jumlahnya tetap dilaporkan",
+    )
     p.add_argument("--seed", type=int, default=20261225)
     p.add_argument("--device", default="cuda" if torch.cuda.is_available() else "cpu")
     p.add_argument("--det-weights", default="runs/det/run5b_saconv_bce_s42/weights/best.pt")
@@ -51,6 +56,12 @@ def main():
     berkas = sorted(
         p for p in args.lumos.rglob("*") if p.suffix.lower() in {".dcm", ".dicom"} and not p.name.startswith("._")
     )
+    tahan = {Path(n).name for n in args.tahan}
+    asing = tahan - {p.name for p in berkas}
+    if asing:
+        raise SystemExit(f"Berkas --tahan tidak ditemukan: {', '.join(sorted(asing))}")
+    ditahan = [p for p in berkas if p.name in tahan]
+    berkas = [p for p in berkas if p.name not in tahan]
     if not berkas:
         raise SystemExit("Tidak ada DICOM di folder masukan.")
     if args.keluar.exists() and any(args.keluar.iterdir()):
@@ -110,45 +121,69 @@ def main():
         gambar = args.keluar / "public/contoh"
         gambar.mkdir(parents=True)
         (args.keluar / "data").mkdir()
-        contoh = []
-        terpilih = pilih(baris, args.seed)
-        for n, b in enumerate(terpilih, 1):
-            gray = np.load(b["cache"])
-            nama = f"contoh-{n}.webp"
-            ok, isi = cv2.imencode(".webp", gray, [cv2.IMWRITE_WEBP_QUALITY, 88])
+        def tulis(nama, img, mutu):
+            ok, isi = cv2.imencode(".webp", img, [cv2.IMWRITE_WEBP_QUALITY, mutu])
             if not ok:
                 raise IOError(f"Gagal menulis {nama}")
             (gambar / nama).write_bytes(isi.tobytes())
-            contoh.append(
-                dict(
-                    id=f"contoh-{n}",
-                    gambar=nama,
-                    lebar=gray.shape[1],
-                    tinggi=gray.shape[0],
-                    skor=round(b["skor"], 5),
-                    kotak=b["kotak"],
-                )
+            return nama
+
+        # Nomor katalog mengikuti urutan nama berkas, jadi tidak bergantung pada hasil model.
+        for n, b in enumerate(baris, 1):
+            gray = np.load(b["cache"])
+            h, w = gray.shape
+            b["id"] = f"r{n:03d}"
+            b["rontgen"] = dict(
+                id=b["id"],
+                gambar=tulis(f"{b['id']}.webp", gray, 88),
+                kecil=tulis(
+                    f"{b['id']}-kecil.webp",
+                    cv2.resize(gray, (360, round(h * 360 / w)), interpolation=cv2.INTER_AREA),
+                    80,
+                ),
+                lebar=w,
+                tinggi=h,
+                skor=round(b["skor"], 5),
+                kotak=b["kotak"],
             )
 
-    rekap = dict(bagian=args.bagian, diproses=len(baris), gagal=len(gagal), seed=args.seed)
-    rekap.update({k: sum(b["keadaan"] == k for b in baris) for k in KEADAAN})
-    (args.keluar / "data/contoh.json").write_text(
-        json.dumps(dict(sumber="lumos", rekap=rekap, contoh=contoh), indent=2, allow_nan=False), encoding="utf-8"
+    terpilih = pilih(baris, args.seed)
+    rekap = dict(bagian=args.bagian, gagal=len(gagal), dikecualikan=len(ditahan), seed=args.seed)
+    (args.keluar / "data/katalog.json").write_text(
+        json.dumps(
+            dict(sumber="lumos", rekap=rekap, contoh=[b["id"] for b in terpilih], rontgen=[b["rontgen"] for b in baris]),
+            indent=1,
+            allow_nan=False,
+        ),
+        encoding="utf-8",
+    )
+    # Lembar untuk memeriksa identitas pada piksel. Berkas ini tidak disalin ke website.
+    isi = "".join(
+        f'<figure><img loading="lazy" src="public/contoh/{b["id"]}.webp"><figcaption>{b["id"]}: '
+        f'{html.escape(b["berkas"])}</figcaption></figure>'
+        for b in baris
+    )
+    (args.keluar / "periksa-identitas.html").write_text(
+        '<!doctype html><meta charset="utf-8"><title>Periksa identitas</title>'
+        "<style>body{font:16px sans-serif}figure{margin:0 0 3em}img{max-width:100%}</style>"
+        "<h1>Cari nama, nomor, atau tanggal pada tiap gambar</h1>" + isi,
+        encoding="utf-8",
     )
     # Catatan audit untuk peneliti. Berkas ini tidak disalin ke website.
     (args.keluar / "catatan-pemilihan.json").write_text(
         json.dumps(
             dict(
-                terpilih=[b["berkas"] for b in terpilih],
+                terpilih=[b["id"] for b in terpilih],
+                ditahan=[p.name for p in ditahan],
                 gagal=gagal,
-                semua=[dict(berkas=b["berkas"], skor=b["skor"], keadaan=b["keadaan"]) for b in baris],
+                semua=[dict(id=b["id"], berkas=b["berkas"], skor=b["skor"], keadaan=b["keadaan"]) for b in baris],
             ),
             indent=2,
         ),
         encoding="utf-8",
     )
-    print(json.dumps(rekap, indent=2))
-    print("Periksa tiap gambar terpilih: jangan publikasikan bila ada nama atau identitas pada piksel.")
+    print(json.dumps(rekap | {k: sum(b["keadaan"] == k for b in baris) for k in KEADAAN}, indent=2))
+    print("Buka periksa-identitas.html dan periksa SEMUA gambar. Bila ada identitas, ulangi dengan --tahan NAMA_BERKAS.")
 
 
 if __name__ == "__main__":

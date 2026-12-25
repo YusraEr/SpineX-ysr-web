@@ -5,7 +5,7 @@ primary_target: "app/page.tsx"
 related_targets: []
 ---
 
-# Halaman demo (halaman tunggal)
+# Halaman demo (beranda)
 
 - Mode: Read. Bahasa: Indonesia. Pembaca: masyarakat umum.
 - Tugas: memilih contoh rontgen, memahami dua langkah model, dan paham bahwa hasilnya bukan diagnosis.

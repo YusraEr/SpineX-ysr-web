@@ -20,7 +20,7 @@ Next.js / React, diekspor sebagai situs statis untuk GitHub Pages (pilihan pengg
 
 Website pendamping skripsi dengan judul kerja "Deteksi dan Lokalisasi Multi-Lesi Tulang Belakang dari Citra Radiografi Polos Berbasis Pendekatan Bertingkat DERNet dan YOLO11-L Termodifikasi" (judul resmi belum final). Nama proyek risetnya SpineX-YSR.
 
-Pengunjung memilih contoh rontgen yang disediakan, melihat hasil triase dan kotak temuan, lalu membaca penjelasan cara kerja model. Berhasil berarti orang awam bisa menjelaskan kembali dua tugas model (apakah ada temuan, di mana dan jenis apa) dan paham bahwa hasilnya bukan diagnosis.
+Pengunjung memilih contoh rontgen, melihat hasil triase dan kotak temuan, menelusuri semua rontgen lewat katalog dan rekap, lalu membaca penjelasan cara kerja model. Berhasil berarti orang awam bisa menjelaskan kembali dua tugas model (apakah ada temuan, di mana dan jenis apa) dan paham bahwa hasilnya bukan diagnosis.
 
 ## Positioning
 
@@ -39,6 +39,7 @@ Demo memperlihatkan dua tahap secara terpisah: DERNet memberi satu skor untuk se
 - Hasil siap pakai: keluaran asli pipeline yang dihitung lebih dulu di PC Lab. Tidak ada prediksi langsung dan tidak ada unggahan citra.
 - Contoh memakai LUMOS (Zenodo 18173664), rontgen lumbar berlisensi CC BY-NC 4.0. Wajib mencantumkan atribusi dan hanya untuk tujuan nonkomersial.
 
+- Situs dikembangkan menjadi sistem informasi berbentuk katalog interaktif: katalog dengan pencarian dan filter, halaman detail, rekap, penggeser batas skor, unduh CSV, dan cetak laporan. Tanpa login dan tanpa database.
 - Contoh dipilih dengan cara paling jujur: semua rontgen pasien 771 sampai 803 diproses, jumlah tiap keadaan ditampilkan, lalu diambil acak ber-seed paling banyak dua per keadaan.
 - Nama penulis, pembimbing, dan universitas boleh ditampilkan. NIM dan NIP tidak.
 

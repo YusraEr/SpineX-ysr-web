@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Hind, Paytone_One } from "next/font/google";
+import Kaki from "@/komponen/Kaki";
+import Kepala from "@/komponen/Kepala";
 import { ilustrasi } from "@/komponen/model";
 import "./globals.css";
 
@@ -18,7 +20,17 @@ export const viewport: Viewport = { themeColor: "#ffc21a" };
 export default function Tata({ children }: { children: React.ReactNode }) {
   return (
     <html lang="id" className={`${poster.variable} ${teks.variable}`}>
-      <body>{children}</body>
+      <body>
+        <a className="lewati" href="#isi">
+          Langsung ke isi
+        </a>
+        <Kepala />
+        {children}
+        <Kaki />
+        <aside className="pita" aria-label="Peringatan">
+          <b>Bukan diagnosis.</b> Ini prototipe riset. Model bisa meluputkan kelainan.
+        </aside>
+      </body>
     </html>
   );
 }

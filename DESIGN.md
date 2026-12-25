@@ -7,6 +7,7 @@ colors:
   hijau-puskesmas: "#085a30"
   hijau-tua: "#063d21"
   hijau-pucat: "#dcefe3"
+  hijau-sedang: "#a5cdb4"
   merah-peringatan: "#c9154f"
   tinta: "#12261b"
   putih: "#ffffff"
@@ -40,6 +41,14 @@ typography:
     fontWeight: 400
     lineHeight: 1.55
 components:
+  button:
+    backgroundColor: "{colors.putih}"
+    textColor: "{colors.tinta}"
+    padding: "0.35rem 0.9rem"
+    height: "2.75rem"
+  button-pressed:
+    backgroundColor: "{colors.tinta}"
+    textColor: "{colors.putih}"
   finding-button:
     backgroundColor: "{colors.hijau-puskesmas}"
     textColor: "{colors.putih}"
@@ -82,7 +91,8 @@ Tiga warna cetak yang tegas, ditambah tinta kehijauan untuk teks.
 ### Neutral
 - **Tinta** (#12261b): teks isi dan garis tabel.
 - **Hijau Pucat** (#dcefe3), **Hijau Tua** (#063d21): bagian pemilihan contoh dan kaki halaman.
-- **Kuning Muda** (#ffe08a): jalur scrollbar.
+- **Hijau Sedang** (#a5cdb4): status "Tanpa kotak" dan rontgen yang berhenti pada grafik batas.
+- **Kuning Muda** (#ffe08a): jalur scrollbar dan hover tombol.
 - **Film** (#0a0d0c): alas gambar rontgen.
 
 ### Named Rules
@@ -100,6 +110,8 @@ Tiga warna cetak yang tegas, ditambah tinta kehijauan untuk teks.
 
 ## Layout
 Tepi halaman clamp(1.25rem, 4.45vw, 6rem). Di atas 68.75rem, poster memakai tiga kolom (sisa ruang, 29vw, 15.5vw) dengan batas warna pada 55.5vw. Di bawahnya, bidang bertumpuk dengan urutan pertanyaan, contoh, rontgen, langkah 1, langkah 2. Bagian penjelasan menjadi dua kolom mulai 56rem.
+
+Katalog dan rekap memakai pita judul kuning, baris filter hijau pucat, dan bidang kerja putih. Judulnya tetap 2.75rem supaya data cepat terlihat.
 
 ## Elevation & Depth
 Rata. Kedalaman hanya datang dari rontgen yang menimpa dua bidang warna. Garis tinta 1px di sekitar kotak temuan menjaga keterbacaan di atas tulang yang terang.
@@ -130,10 +142,23 @@ Menempel di tepi bawah layar, setinggi 4rem (5.25rem di ponsel).
 ### Batang banding
 Batang proporsional. Bagian keliru memakai garis miring merah dan jumlah tertulis di bawahnya.
 
+### Tombol dan isian
+Putih, bergaris tinta 2px, tinggi minimum 2.75rem. Hover kuning muda, terpilih tinta penuh, nonaktif bergaris putus-putus.
+
+### Tanda status
+Kotak kecil di samping teks status: hijau penuh (diberi kotak), hijau sedang (tanpa kotak), garis putus-putus (tidak diteruskan). Teksnya selalu ada.
+
+### Tabel katalog
+Garis tipis antarbaris, gambar kecil, dan seluruh baris dapat diklik. Di ponsel tiap baris menjadi satu blok.
+
+### Penggeser batas
+Satu balok untuk satu rontgen pada sumbu skor. Garis batas bergerak bersama penggeser kuning.
+
 ## Do's and Don'ts
 ### Do:
 - **Do** tandai gambar dan angka buatan sebagai ilustrasi di dekat gambarnya.
 - **Do** sebut dataset asal di dekat setiap angka uji.
+- **Do** tampilkan asal data di atas setiap daftar atau grafik.
 - **Do** tulis "Bukan berarti sehat" setiap kali model tidak menandai apa pun.
 
 ### Don't:

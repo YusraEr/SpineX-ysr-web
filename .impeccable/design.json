@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-25T13:33:58.832549+00:00",
+  "generatedAt": "2026-12-25T13:50:52.421167+00:00",
   "title": "Design System: SpineX-YSR",
   "extensions": {
     "colorMeta": {
@@ -138,6 +138,21 @@
           "oklch(88% 0.06 170)",
           "oklch(95% 0.025 170)"
         ]
+      },
+      "hijau-sedang": {
+        "role": "neutral",
+        "displayName": "Hijau Sedang",
+        "canonical": "#a5cdb4",
+        "tonalRamp": [
+          "oklch(18% 0.03 154)",
+          "oklch(30% 0.06 154)",
+          "oklch(42% 0.09 154)",
+          "oklch(54% 0.11 154)",
+          "oklch(66% 0.12 154)",
+          "oklch(78% 0.1 154)",
+          "oklch(88% 0.06 154)",
+          "oklch(95% 0.025 154)"
+        ]
       }
     },
     "typographyMeta": {
@@ -229,6 +244,21 @@
       "description": "Peringatan tetap di tepi bawah.",
       "html": "<div class=\"ds-pita\"><b>Bukan diagnosis.</b> Ini prototipe riset.</div>",
       "css": ".ds-pita{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 24px;background:#c9154f;color:#fff;font:400 18px/1.3 Hind,sans-serif}.ds-pita b{font:400 22px/1.2 'Paytone One',sans-serif}"
+    },
+    {
+      "name": "Tombol",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Tindakan umum.",
+      "html": "<button class=\"ds-tb\">Unduh CSV</button>",
+      "css": ".ds-tb{font:700 18px/1.3 Hind,sans-serif;min-height:44px;padding:6px 16px;background:#fff;color:#12261b;border:2px solid #12261b;cursor:pointer}.ds-tb:hover{background:#ffe08a}.ds-tb:active{background:#12261b;color:#fff}.ds-tb:focus-visible{outline:4px solid #12261b;outline-offset:3px}"
+    },
+    {
+      "name": "Tanda status",
+      "kind": "custom",
+      "description": "Status proses satu rontgen.",
+      "html": "<span class=\"ds-st\"><i></i>Diberi kotak</span>",
+      "css": ".ds-st{display:inline-flex;align-items:center;gap:8px;font:400 18px/1.5 Hind,sans-serif;color:#12261b}.ds-st i{width:18px;height:18px;background:#085a30}"
     }
   ],
   "narrative": {
@@ -259,6 +289,7 @@
     "dos": [
       "Do tandai gambar dan angka buatan sebagai ilustrasi di dekat gambarnya.",
       "Do sebut dataset asal di dekat setiap angka uji.",
+      "Do tampilkan asal data di atas setiap daftar atau grafik.",
       "Do tulis \"Bukan berarti sehat\" setiap kali model tidak menandai apa pun."
     ],
     "donts": [
@@ -270,6 +301,6 @@
   "designMdFingerprint": {
     "algorithm": "sha256",
     "normalization": "lf-v1",
-    "digest": "ad2b53fc8c1d52dec3adcb8974940554305df98c65e64a93c9ccc96d5a44a0e4"
+    "digest": "4eabf225d8ac90347146938434619fe9625650a70ff85a09172bc378d5c0ade7"
   }
 }

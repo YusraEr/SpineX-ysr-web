@@ -1,15 +1,22 @@
 # SpineX-YSR: website demo
 
-Website statis pendamping skripsi. Pengunjung memilih contoh rontgen dan melihat dua langkah model: triase DERNet, lalu deteksi YOLO11-L. Hasilnya dihitung lebih dulu di PC Lab. Tidak ada unggahan atau prediksi langsung.
+Website statis pendamping skripsi. Hasil model dihitung lebih dulu di PC Lab. Tidak ada unggahan, login, atau prediksi langsung.
 
-**Status data: ilustrasi.** `data/contoh.json` berisi gambar dan angka buatan. Workflow publikasi menolak data ini.
+| Halaman | Isi |
+|---|---|
+| `/` | Demo dua langkah model (triase DERNet, lalu deteksi YOLO11-L) dan angka kekeliruan dari data uji |
+| `/katalog/` | Semua rontgen: cari, saring, urutkan, tabel atau gambar, unduh CSV |
+| `/katalog/r001/` | Detail satu rontgen: zoom, tampilkan kotak, cetak laporan |
+| `/rekap/` | Jumlah tiap status dan temuan, serta percobaan menggeser batas skor |
+
+**Status data: ilustrasi.** `data/katalog.json` berisi gambar dan angka buatan. Workflow publikasi menolak data ini.
 
 ## Menjalankan di komputer
 
 ```bash
 npm install
 npm run dev        # http://localhost:3000
-npm run periksa    # memeriksa data/contoh.json
+npm run periksa    # memeriksa data/katalog.json
 npm run build      # hasil statis di out/
 ```
 
@@ -25,8 +32,8 @@ Bagian LUMOS ditetapkan sebelum hasilnya dilihat, supaya contoh tidak dipilih ka
    .\.venv-spine\Scripts\python.exe C:\path\ekspor_lumos.py --lumos C:\path\lumos --bagian "pasien 771 sampai 803" --keluar C:\path\ekspor
    ```
 
-3. Buka tiap gambar di `ekspor/public/contoh`. Jangan lanjut bila ada nama atau identitas pada gambar.
-4. Salin `ekspor/data/contoh.json` ke `data/` dan isi `ekspor/public/contoh/` ke `public/contoh/`. Hapus berkas `ilustrasi-*.svg`. Simpan `catatan-pemilihan.json` di arsip penelitian, bukan di sini.
+3. Buka `ekspor/periksa-identitas.html` dan periksa **semua** gambar, karena semuanya akan terbit. Bila ada nama, nomor, atau tanggal pada gambar, ulangi ekspor ke folder baru dengan `--tahan NAMA_BERKAS.Dcm`. Jumlah gambar yang ditahan ditampilkan di website.
+4. Kosongkan `public/contoh/`, lalu salin isi `ekspor/public/contoh/` ke sana dan `ekspor/data/katalog.json` ke `data/`. Simpan `catatan-pemilihan.json` dan `periksa-identitas.html` di arsip penelitian, bukan di sini.
 5. Jalankan `npm run periksa -- --publikasi`.
 
 Jangan mengganti seed atau bagian dataset setelah melihat hasil. Bila memang perlu, tulis alasannya di halaman.
