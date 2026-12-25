@@ -9,7 +9,7 @@ Website statis pendamping skripsi. Hasil model dihitung lebih dulu di PC Lab. Ti
 | `/katalog/r001/` | Detail satu rontgen: zoom, tampilkan kotak, cetak laporan |
 | `/rekap/` | Jumlah tiap status dan temuan, serta percobaan menggeser batas skor |
 
-**Status data: ilustrasi.** `data/katalog.json` berisi gambar dan angka buatan. Workflow publikasi menolak data ini.
+**Status data: LUMOS.** `data/katalog.json` berisi hasil model untuk 66 rontgen dari pasien 771 sampai 803. Workflow publikasi menolak data ilustrasi.
 
 ## Menjalankan di komputer
 
