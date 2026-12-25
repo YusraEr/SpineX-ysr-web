@@ -1,0 +1,275 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-25T13:33:58.832549+00:00",
+  "title": "Design System: SpineX-YSR",
+  "extensions": {
+    "colorMeta": {
+      "kuning-poster": {
+        "role": "primary",
+        "displayName": "Kuning Poster",
+        "canonical": "#ffc21a",
+        "tonalRamp": [
+          "oklch(18% 0.03 85)",
+          "oklch(30% 0.06 85)",
+          "oklch(42% 0.09 85)",
+          "oklch(54% 0.11 85)",
+          "oklch(66% 0.12 85)",
+          "oklch(78% 0.1 85)",
+          "oklch(88% 0.06 85)",
+          "oklch(95% 0.025 85)"
+        ]
+      },
+      "kuning-muda": {
+        "role": "neutral",
+        "displayName": "Kuning Muda",
+        "canonical": "#ffe08a",
+        "tonalRamp": [
+          "oklch(18% 0.03 92)",
+          "oklch(30% 0.06 92)",
+          "oklch(42% 0.09 92)",
+          "oklch(54% 0.11 92)",
+          "oklch(66% 0.12 92)",
+          "oklch(78% 0.1 92)",
+          "oklch(88% 0.06 92)",
+          "oklch(95% 0.025 92)"
+        ]
+      },
+      "hijau-puskesmas": {
+        "role": "primary",
+        "displayName": "Hijau Puskesmas",
+        "canonical": "#085a30",
+        "tonalRamp": [
+          "oklch(18% 0.03 154)",
+          "oklch(30% 0.06 154)",
+          "oklch(42% 0.09 154)",
+          "oklch(54% 0.11 154)",
+          "oklch(66% 0.12 154)",
+          "oklch(78% 0.1 154)",
+          "oklch(88% 0.06 154)",
+          "oklch(95% 0.025 154)"
+        ]
+      },
+      "hijau-tua": {
+        "role": "neutral",
+        "displayName": "Hijau Tua",
+        "canonical": "#063d21",
+        "tonalRamp": [
+          "oklch(18% 0.03 155)",
+          "oklch(30% 0.06 155)",
+          "oklch(42% 0.09 155)",
+          "oklch(54% 0.11 155)",
+          "oklch(66% 0.12 155)",
+          "oklch(78% 0.1 155)",
+          "oklch(88% 0.06 155)",
+          "oklch(95% 0.025 155)"
+        ]
+      },
+      "hijau-pucat": {
+        "role": "neutral",
+        "displayName": "Hijau Pucat",
+        "canonical": "#dcefe3",
+        "tonalRamp": [
+          "oklch(18% 0.03 158)",
+          "oklch(30% 0.06 158)",
+          "oklch(42% 0.09 158)",
+          "oklch(54% 0.11 158)",
+          "oklch(66% 0.12 158)",
+          "oklch(78% 0.1 158)",
+          "oklch(88% 0.06 158)",
+          "oklch(95% 0.025 158)"
+        ]
+      },
+      "merah-peringatan": {
+        "role": "secondary",
+        "displayName": "Merah Peringatan",
+        "canonical": "#c9154f",
+        "tonalRamp": [
+          "oklch(18% 0.03 12)",
+          "oklch(30% 0.06 12)",
+          "oklch(42% 0.09 12)",
+          "oklch(54% 0.11 12)",
+          "oklch(66% 0.12 12)",
+          "oklch(78% 0.1 12)",
+          "oklch(88% 0.06 12)",
+          "oklch(95% 0.025 12)"
+        ]
+      },
+      "tinta": {
+        "role": "neutral",
+        "displayName": "Tinta",
+        "canonical": "#12261b",
+        "tonalRamp": [
+          "oklch(18% 0.03 160)",
+          "oklch(30% 0.06 160)",
+          "oklch(42% 0.09 160)",
+          "oklch(54% 0.11 160)",
+          "oklch(66% 0.12 160)",
+          "oklch(78% 0.1 160)",
+          "oklch(88% 0.06 160)",
+          "oklch(95% 0.025 160)"
+        ]
+      },
+      "putih": {
+        "role": "neutral",
+        "displayName": "Putih",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "oklch(18% 0.03 160)",
+          "oklch(30% 0.06 160)",
+          "oklch(42% 0.09 160)",
+          "oklch(54% 0.11 160)",
+          "oklch(66% 0.12 160)",
+          "oklch(78% 0.1 160)",
+          "oklch(88% 0.06 160)",
+          "oklch(95% 0.025 160)"
+        ]
+      },
+      "film": {
+        "role": "neutral",
+        "displayName": "Film",
+        "canonical": "#0a0d0c",
+        "tonalRamp": [
+          "oklch(18% 0.03 170)",
+          "oklch(30% 0.06 170)",
+          "oklch(42% 0.09 170)",
+          "oklch(54% 0.11 170)",
+          "oklch(66% 0.12 170)",
+          "oklch(78% 0.1 170)",
+          "oklch(88% 0.06 170)",
+          "oklch(95% 0.025 170)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "score": {
+        "displayName": "Score",
+        "purpose": "Skor langkah 1."
+      },
+      "display": {
+        "displayName": "Display",
+        "purpose": "Pertanyaan utama."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Judul bagian."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Nama langkah."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Teks isi."
+      }
+    },
+    "shadows": [
+      {
+        "name": "garis-kotak",
+        "value": "0 0 0 1px #12261b, inset 0 0 0 1px #12261b",
+        "purpose": "Memisahkan kotak temuan dari tulang yang terang."
+      }
+    ],
+    "motion": [
+      {
+        "name": "keluar",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Bilah bergerak 0,7 detik, lalu kotak muncul setelah 0,45 detik."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "ponsel",
+        "value": "40rem"
+      },
+      {
+        "name": "dua-kolom",
+        "value": "56rem"
+      },
+      {
+        "name": "poster",
+        "value": "68.75rem"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Nomor langkah",
+      "kind": "custom",
+      "refersTo": "step-number",
+      "description": "Penanda urutan langkah.",
+      "html": "<span class=\"ds-no\">1</span>",
+      "css": ".ds-no{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:#085a30;color:#fff;font:400 28px/1 'Paytone One',sans-serif}"
+    },
+    {
+      "name": "Tombol temuan",
+      "kind": "button",
+      "refersTo": "finding-button",
+      "description": "Menyorot kotak satu jenis temuan.",
+      "html": "<button class=\"ds-tem\"><span class=\"ds-h\">A</span><b>Osteofit</b></button>",
+      "css": ".ds-tem{display:flex;gap:11px;width:240px;padding:11px 6px 14px 0;border:0;border-top:3px solid #ffc21a;background:#085a30;color:#fff;font:400 18px/1.35 Hind,sans-serif;text-align:left;cursor:pointer}.ds-h{width:26px;height:26px;background:#ffc21a;color:#12261b;font-weight:700;text-align:center}.ds-tem:hover b{text-decoration:underline}.ds-tem:focus-visible{outline:4px solid #ffc21a;outline-offset:2px}.ds-tem:active{background:#ffc21a;color:#12261b}"
+    },
+    {
+      "name": "Bilah batas",
+      "kind": "custom",
+      "description": "Skor terhadap batas triase.",
+      "html": "<div class=\"ds-bil\"><i></i><u></u></div>",
+      "css": ".ds-bil{position:relative;width:320px;height:22px;background:#fff;margin:10px 0}.ds-bil i{position:absolute;inset:0 29% 0 0;background:#085a30}.ds-bil u{position:absolute;left:26.4%;top:-10px;bottom:-10px;width:5px;background:#12261b}"
+    },
+    {
+      "name": "Batang banding",
+      "kind": "custom",
+      "description": "Bagian benar dan keliru dalam satu batang.",
+      "html": "<div class=\"ds-bat\"><i></i><i class=\"ds-k\"></i></div>",
+      "css": ".ds-bat{display:flex;gap:3px;width:320px;height:48px}.ds-bat i{flex:954;background:#085a30}.ds-bat .ds-k{flex:53;background:repeating-linear-gradient(135deg,#c9154f 0 7px,#f7a9c2 7px 10px)}"
+    },
+    {
+      "name": "Pita peringatan",
+      "kind": "custom",
+      "refersTo": "warning-ribbon",
+      "description": "Peringatan tetap di tepi bawah.",
+      "html": "<div class=\"ds-pita\"><b>Bukan diagnosis.</b> Ini prototipe riset.</div>",
+      "css": ".ds-pita{display:flex;align-items:center;gap:14px;min-height:64px;padding:10px 24px;background:#c9154f;color:#fff;font:400 18px/1.3 Hind,sans-serif}.ds-pita b{font:400 22px/1.2 'Paytone One',sans-serif}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Poster Puskesmas",
+    "overview": "Halaman ini bekerja seperti poster penyuluhan kesehatan: bidang warna rata, satu pertanyaan besar, dan langkah bernomor yang bisa diikuti siapa saja. Rontgen adalah satu-satunya gambar, dan ia melintasi pertemuan bidang kuning dan hijau.",
+    "keyCharacteristics": [
+      "Bidang warna penuh, tanpa kartu dan tanpa bayangan.",
+      "Satu skor berukuran raksasa di atas bilah batas.",
+      "Peringatan selalu terlihat di tepi bawah."
+    ],
+    "rules": [
+      {
+        "name": "Merah Berarti Hati-hati Rule",
+        "body": "Merah hanya untuk peringatan dan kekeliruan, dan selalu ditemani teks atau pola garis.",
+        "section": "colors"
+      },
+      {
+        "name": "Satu Bentuk Satu Peran Rule",
+        "body": "Lingkaran hanya untuk nomor langkah. Kotak bergaris kuning hanya untuk temuan.",
+        "section": "shapes"
+      },
+      {
+        "name": "Jalur Terputus Rule",
+        "body": "Langkah yang tidak dijalankan memakai garis putus-putus dan keterangan tertulis.",
+        "section": "shapes"
+      }
+    ],
+    "dos": [
+      "Do tandai gambar dan angka buatan sebagai ilustrasi di dekat gambarnya.",
+      "Do sebut dataset asal di dekat setiap angka uji.",
+      "Do tulis \"Bukan berarti sehat\" setiap kali model tidak menandai apa pun."
+    ],
+    "donts": [
+      "Don't menyebut hasil contoh LUMOS benar atau salah.",
+      "Don't membedakan keadaan hanya dengan warna.",
+      "Don't memakai hijau sebagai tanda sehat atau aman."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "ad2b53fc8c1d52dec3adcb8974940554305df98c65e64a93c9ccc96d5a44a0e4"
+  }
+}

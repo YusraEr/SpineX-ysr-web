@@ -1,0 +1,20 @@
+node_modules/
+.next/
+out/
+next-env.d.ts
+*.tsbuildinfo
+.DS_Store
+._*
+
+# Data medis mentah dan bobot model tidak boleh masuk repositori
+*.dcm
+*.dicom
+*.pt
+*.pth
+*.onnx
+/ekspor/
+
+.impeccable/config.local.json
+.impeccable/mocks/
+.impeccable/questions/
+.impeccable/review/
