@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Catatan from "@/komponen/Catatan";
 import PenggeserBatas from "@/komponen/PenggeserBatas";
+import SemuaLolos from "@/komponen/SemuaLolos";
 import { BATAS, angka, bulat, data, KEADAAN, keadaan, KELAS, persen, URUTAN_KEADAAN } from "@/komponen/model";
 
 export const metadata: Metadata = {
@@ -43,6 +44,7 @@ export default function HalamanRekap() {
             </li>
           ))}
         </ul>
+        <SemuaLolos />
       </section>
 
       <section className="blok" aria-labelledby="j-jenis">

@@ -271,6 +271,7 @@ td b { font: 400 1.5rem/1 var(--poster); margin-right: 0.35rem; }
 .rinci a { font-weight: 700; font-size: 1.2rem; }
 .rinci b, .rinci span { grid-column: 2; }
 .rinci span { line-height: 1.4; }
+.rinci + p { margin-top: 1.25rem; }
 .palang-jenis li { display: grid; grid-template-columns: 16rem minmax(0, 1fr) 12rem; align-items: center; gap: 0 1.25rem; padding-block: 0.35rem; }
 .palang-jenis a { font-weight: 700; }
 .lajur { height: 1.6rem; background: var(--hijau-pucat); }

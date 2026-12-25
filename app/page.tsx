@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Demo from "@/komponen/Demo";
+import SemuaLolos from "@/komponen/SemuaLolos";
 import { angka, BATAS, BATAS_TINGGI, bulat, data, ilustrasi, KELAS, keadaan, persen, type Keadaan } from "@/komponen/model";
 
 /** Data uji VinDr-SpineXR, reports/eval/stage1_test_metrics.csv (level image, model dernet). */
@@ -55,6 +56,7 @@ export default function Halaman() {
                 {r.gagal > 0 && ` Sebanyak ${bulat(r.gagal)} berkas lain tidak dapat dibaca.`}
                 {r.dikecualikan > 0 && ` Sebanyak ${bulat(r.dikecualikan)} gambar lain ditahan demi privasi.`}
               </p>
+              <SemuaLolos />
               <p>
                 Contoh di atas diambil acak dengan komputer, paling banyak dua untuk tiap hasil. Jadi, jumlah contoh
                 tidak menggambarkan seberapa sering tiap hasil muncul.
